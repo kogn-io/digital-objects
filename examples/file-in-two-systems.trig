@@ -1,0 +1,42 @@
+# Beispiel 3: Derselbe Inhalt in zwei Systemen.
+# Eine Versicherungspolice kam als Anhang einer Mail und liegt außerdem als Datei in einem Verzeichnis.
+# Das sind zwei digitale Objekte, je eines je System; jedes System meldet seine eigenen Angaben.
+# Dass beide denselben Inhalt haben, sagt die Ontologie noch nicht (die Übertragung ist offen).
+
+@prefix dobj: <https://w3id.org/kognio/digital-objects/> .
+@prefix ex:   <https://example.org/> .
+
+{
+    ex:mailbox a dobj:System .
+    ex:fileSystem a dobj:System .
+    ex:inbox a dobj:Container ; dobj:inSystem ex:mailbox ; dobj:containerName "INBOX" .
+    ex:insuranceFolder a dobj:Container ; dobj:inSystem ex:fileSystem ; dobj:containerName "/home/a/insurance/car" .
+
+    ex:mailboxStatements a dobj:SourceSet ; dobj:reportedBy ex:mailbox .
+    ex:fileSystemStatements a dobj:SourceSet ; dobj:reportedBy ex:fileSystem .
+}
+
+ex:mailboxStatements {
+    ex:mail-1234 a dobj:DigitalObject ;
+        dobj:heldBy ex:mailbox ;
+        dobj:locatedIn ex:inbox ;
+        dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=1234" ;
+        dobj:title "Ihre Kfz-Police 2027" ;
+        dobj:mediaType "message/rfc822" ;
+        dobj:hasPart ex:mail-1234-part-3 .
+
+    ex:mail-1234-part-3 a dobj:DigitalObject ;
+        dobj:heldBy ex:mailbox ;
+        dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=1234/;SECTION=3" ;
+        dobj:title "police-2027.pdf" ;
+        dobj:mediaType "application/pdf" .
+}
+
+ex:fileSystemStatements {
+    ex:file-policy a dobj:DigitalObject ;
+        dobj:heldBy ex:fileSystem ;
+        dobj:locatedIn ex:insuranceFolder ;
+        dobj:localIdentifier "/home/a/insurance/car/police-2027.pdf" ;
+        dobj:title "police-2027.pdf" ;
+        dobj:mediaType "application/pdf" .
+}

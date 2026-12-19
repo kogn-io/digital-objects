@@ -1,0 +1,15 @@
+# Die Kategorien, die für ein Objekt gelten: in einer Herkunftsmenge und in keiner Ablehnungsmenge.
+# Erwartet die Ontologie im Standardgraphen (für rdfs:subClassOf*); ohne sie die drei Unterklassen
+# dobj:SourceSet, dobj:ManualSet und dobj:DerivedSet aufzählen.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dobj: <https://w3id.org/kognio/digital-objects/>
+
+SELECT DISTINCT ?object ?category WHERE {
+    ?set a ?setType .
+    ?setType rdfs:subClassOf* dobj:ProvenanceSet .
+    GRAPH ?set { ?object dobj:category ?category }
+    FILTER NOT EXISTS {
+        ?rejection a dobj:RejectionSet .
+        GRAPH ?rejection { ?object dobj:category ?category }
+    }
+}

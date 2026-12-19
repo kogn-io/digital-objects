@@ -1,0 +1,53 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix premis:  <http://www.loc.gov/premis/rdf/v3/> .
+@prefix rico:    <https://www.ica.org/standards/RiC/ontology#> .
+@prefix dobj:    <https://w3id.org/kognio/digital-objects/> .
+
+# Verknüpfung der Ontologie mit PREMIS 3, PROV-O, RiC-O 1.1 und DCTERMS (docs/decisions.md, D9).
+# Die Ontologie verweist selbst nur auf Grundbausteine (XSD, skos:Concept als Wertebereich der
+# Kategorie, DCTERMS für Metadaten); alles andere steht hier.
+# rdfs:subClassOf und rdfs:subPropertyOf nur, wo die Bedeutung voll deckt. Verwandte Begriffe, die
+# enger oder anders gefasst sind, nur als rdfs:seeAlso, damit kein Reasoner falsche Typen folgert.
+# Kein Bezug: Container (nur seeAlso), Capability, ManualSet, DerivedSet, RejectionSet, heldBy, locatedIn,
+# inSystem, containerName, hasCapability, keyword, category, receivedAt, seen, derivedBy (Eigenbau).
+# Stand: Entwurf, IRIs instabil bis 1.0.
+
+dobj:alignment
+    a owl:Ontology ;
+    rdfs:label "Alignment of the Digital Objects Ontology"@en , "Alignment der Ontologie der digitalen Objekte"@de ;
+    rdfs:comment
+        "Links from the digital objects ontology to PREMIS 3, PROV-O, RiC-O and DCTERMS."@en ,
+        "Verknüpfung der Ontologie der digitalen Objekte mit PREMIS 3, PROV-O, RiC-O und DCTERMS."@de ;
+    dcterms:title "Alignment of the Digital Objects Ontology"@en , "Alignment der Ontologie der digitalen Objekte"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-19"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:imports dobj:ontology .
+
+# --- Klassen ---
+dobj:DigitalObject  rdfs:subClassOf prov:Entity .
+# premis:Object ist enger gefasst: eine Einheit unter digitaler Langzeiterhaltung.
+# rico:Instantiation ist die Träger-Seite eines Records; ein digitales Objekt kann auch ohne Record bestehen.
+dobj:DigitalObject  rdfs:seeAlso premis:Object , rico:Instantiation .
+# Ein System macht Angaben über seine Objekte und ist damit Urheber der Quellmenge.
+dobj:System         rdfs:subClassOf prov:Agent .
+# rico:RecordSet ist eine fachlich gebildete Gruppe von Records, ein Ablageort nur der Ort im System.
+dobj:Container      rdfs:seeAlso rico:RecordSet .
+# prov:Bundle hält Provenienzbeschreibungen; eine Herkunftsmenge hält Angaben über Objekte.
+dobj:ProvenanceSet  rdfs:subClassOf prov:Entity ;
+    rdfs:seeAlso prov:Bundle .
+
+# --- Eigenschaften ---
+dobj:hasPart         rdfs:subPropertyOf dcterms:hasPart , rico:hasOrHadPart .
+dobj:mediaType       rdfs:subPropertyOf dcterms:format .
+dobj:localIdentifier rdfs:subPropertyOf dcterms:identifier .
+dobj:title           rdfs:subPropertyOf dcterms:title .
+dobj:reportedBy      rdfs:subPropertyOf prov:wasAttributedTo .
+# Kategorie ist nicht dcterms:subject: „Rechnung“ ist eine Art, kein Thema.
+# abgeleitet von bleibt ohne Bezug: prov:wasAttributedTo machte die Regel zum prov:Agent,
+# und welche PROV-Klasse eine Regel ist, entscheidet erst das Regelformat.

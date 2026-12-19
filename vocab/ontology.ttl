@@ -1,0 +1,214 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dobj:    <https://w3id.org/kognio/digital-objects/> .
+
+# Ontologie der digitalen Objekte: was ein System hält, wo es liegt, was es enthält,
+# welche Angaben daran hängen und woher diese Angaben stammen.
+# Nur Klassen und Eigenschaften, keine Instanzen. Eine Klasse kommt nur hinein, wenn ein
+# Abnehmer sie heute braucht. Begründungen: docs/decisions.md (D1-D10).
+# Verknüpfung mit PREMIS, PROV-O, RiC-O und DCTERMS: alignment.ttl.
+# Stand: Entwurf, IRIs instabil bis 1.0.
+
+dobj:ontology
+    a owl:Ontology ;
+    rdfs:label "Digital Objects Ontology"@en , "Ontologie der digitalen Objekte"@de ;
+    rdfs:comment
+        "Classes and properties for digital objects held by systems such as mailboxes or file systems: where an object lies, what it contains, which statements are made about it and where those statements come from."@en ,
+        "Klassen und Eigenschaften für digitale Objekte, die Systeme wie Postfächer oder Dateisysteme halten: wo ein Objekt liegt, was es enthält, welche Angaben daran hängen und woher diese Angaben stammen."@de ;
+    dcterms:title "Digital Objects Ontology"@en , "Ontologie der digitalen Objekte"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-19"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:seeAlso <https://github.com/kogn-io/digital-objects/blob/main/docs/decisions.md> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+
+# --- Klassen / classes ---
+
+dobj:System
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:label "System"@en , "System"@de ;
+    rdfs:comment
+        "Something that holds digital objects and can be addressed from outside, for example a mailbox or a file system. All systems are peers; none is the master copy of another."@en ,
+        "Etwas, das digitale Objekte hält und von außen ansprechbar ist, etwa ein Postfach oder ein Dateisystem. Alle Systeme sind gleichrangig; keines ist die Hauptkopie eines anderen."@de .
+
+dobj:DigitalObject
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:label "Digital object"@en , "Digitales Objekt"@de ;
+    rdfs:comment
+        "A self-contained piece of information that its system can address on its own, for example a mail, an attachment or a file. May contain further digital objects. Whether a digital object is evidence of something (a record) is not stated by this ontology."@en ,
+        "Ein in sich geschlossenes Stück Information, das sein System einzeln ansprechen kann, etwa eine Mail, ein Anhang oder eine Datei. Kann weitere digitale Objekte enthalten. Ob ein digitales Objekt etwas belegt (ein Record ist), legt diese Ontologie nicht fest."@de .
+
+dobj:Container
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:label "Container"@en , "Ablageort"@de ;
+    rdfs:comment
+        "A place inside one system in which digital objects lie, for example a mailbox folder or a directory. The place as the system keeps it, not a place derived from the meaning of the object."@en ,
+        "Ein Ort innerhalb eines Systems, an dem digitale Objekte liegen, etwa ein Postfachordner oder ein Verzeichnis. Der Ort so, wie das System ihn führt, nicht ein aus der Bedeutung des Objekts abgeleiteter Ort."@de .
+
+dobj:Capability
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:label "Capability"@en , "Fähigkeit"@de ;
+    rdfs:comment
+        "Something a system allows to be done with or recorded about its digital objects, for example storing keywords or keeping a seen flag. Tells a consumer what it can write back to the system. Concrete capabilities are instance data."@en ,
+        "Etwas, das ein System mit seinen digitalen Objekten zulässt oder an ihnen festhält, etwa Schlagworte speichern oder einen Gelesen-Stand führen. Sagt einem Abnehmer, was er an das System zurückschreiben kann. Konkrete Fähigkeiten sind Instanzdaten."@de .
+
+dobj:ProvenanceSet
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    owl:disjointWith dobj:RejectionSet ;
+    rdfs:label "Provenance set"@en , "Herkunftsmenge"@de ;
+    rdfs:comment
+        "A named graph that holds statements about digital objects that share one origin. The set itself is typed in the default graph; a named graph without such a type counts for nothing. A statement holds for an object if it lies in at least one provenance set and in no rejection set. Where two holding statements conflict for a single-valued property (for example seen), this ontology sets no precedence; the consumer decides. Abstract: use one of the subclasses."@en ,
+        "Ein benannter Graph mit Angaben über digitale Objekte, die dieselbe Herkunft teilen. Die Menge selbst ist im Standardgraphen typisiert; ein benannter Graph ohne diesen Typ zählt nicht. Eine Angabe gilt für ein Objekt, wenn sie in mindestens einer Herkunftsmenge steht und in keiner Ablehnungsmenge. Widersprechen sich zwei geltende Angaben bei einer einwertigen Eigenschaft (etwa gelesen), legt diese Ontologie keinen Vorrang fest; der Abnehmer entscheidet. Abstrakt: eine der Unterklassen verwenden."@de .
+
+dobj:SourceSet
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:subClassOf dobj:ProvenanceSet ;
+    rdfs:label "Source set"@en , "Quellmenge"@de ;
+    rdfs:comment
+        "The statements a system itself makes about its digital objects, kept unchanged next to any interpretation. One per system (dobj:reportedBy)."@en ,
+        "Die Angaben, die ein System selbst über seine digitalen Objekte macht, unverändert neben jeder Deutung aufbewahrt. Eine je System (dobj:reportedBy)."@de .
+
+dobj:ManualSet
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:subClassOf dobj:ProvenanceSet ;
+    rdfs:label "Set of manual statements"@en , "Handmenge"@de ;
+    rdfs:comment
+        "The statements a person has set by hand. One or more; how they are split (per person, per application) is up to the consumer. Setting a statement by hand removes it from every rejection set of the same consumer."@en ,
+        "Die Angaben, die ein Mensch von Hand gesetzt hat. Eine oder mehrere; wie sie aufgeteilt sind (je Person, je Anwendung), entscheidet der Abnehmer. Wer eine Angabe von Hand setzt, nimmt sie aus jeder Ablehnungsmenge desselben Abnehmers."@de .
+
+dobj:DerivedSet
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:subClassOf dobj:ProvenanceSet ;
+    rdfs:label "Set of rule-derived statements"@en , "Regelmenge"@de ;
+    rdfs:comment
+        "The statements one rule has derived. One per rule (dobj:derivedBy). Who wrote the rule and whether it has been checked is stated on the rule, not on the single statement; the rule format is not part of this ontology."@en ,
+        "Die Angaben, die eine Regel abgeleitet hat. Eine je Regel (dobj:derivedBy). Wer die Regel aufgestellt hat und ob sie geprüft ist, steht an der Regel, nicht an der einzelnen Angabe; das Regelformat gehört nicht zu dieser Ontologie."@de .
+
+dobj:RejectionSet
+    a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:label "Rejection set"@en , "Ablehnungsmenge"@de ;
+    rdfs:comment
+        "The statements a person has rejected by hand. A statement in a rejection set does not hold, whatever provenance set it also lies in; this includes statements of a source set, for example a keyword the person does not want to see. One or more, split like manual sets. Rejecting a statement removes it from every manual set of the same consumer. Not a provenance set: it removes statements, it does not add them."@en ,
+        "Die Angaben, die ein Mensch von Hand abgelehnt hat. Eine Angabe in einer Ablehnungsmenge gilt nicht, gleich in welcher Herkunftsmenge sie außerdem steht; das schließt Angaben einer Quellmenge ein, etwa ein Schlagwort, das der Mensch nicht sehen will. Eine oder mehrere, aufgeteilt wie die Handmengen. Wer eine Angabe ablehnt, nimmt sie aus jeder Handmenge desselben Abnehmers. Keine Herkunftsmenge: sie nimmt Angaben weg, statt welche hinzuzufügen."@de .
+
+
+# --- Eigenschaften: Ort und Aufbau / properties: location and structure ---
+
+dobj:heldBy
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range dobj:System ;
+    rdfs:label "held by"@en , "gehalten von"@de ;
+    rdfs:comment
+        "The system in which the digital object lies. The same content in two systems is two digital objects."@en ,
+        "Das System, in dem das digitale Objekt liegt. Derselbe Inhalt in zwei Systemen sind zwei digitale Objekte."@de .
+
+dobj:locatedIn
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range dobj:Container ;
+    rdfs:label "located in"@en , "liegt in"@de ;
+    rdfs:comment
+        "The container in which the digital object lies in its system. Several values where the system allows it, for example mail labels."@en ,
+        "Der Ablageort, an dem das digitale Objekt in seinem System liegt. Mehrere Werte, wo das System es zulässt, etwa bei Mail-Labels."@de .
+
+dobj:inSystem
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:Container ; rdfs:range dobj:System ;
+    rdfs:label "in system"@en , "Ablageort in"@de ;
+    rdfs:comment "The system to which the container belongs."@en , "Das System, zu dem der Ablageort gehört."@de .
+
+dobj:containerName
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:Container ; rdfs:range xsd:string ;
+    rdfs:label "container name"@en , "Name des Ablageorts"@de ;
+    rdfs:comment
+        "The full name under which the system knows the container, including its parents as the system writes them, for example INBOX/Invoices or /home/a/insurance."@en ,
+        "Der vollständige Name, unter dem das System den Ablageort kennt, mit den übergeordneten Orten in der Schreibweise des Systems, etwa INBOX/Rechnungen oder /home/a/versicherung."@de .
+
+dobj:localIdentifier
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:string ;
+    rdfs:label "local identifier"@en , "lokale Kennung"@de ;
+    rdfs:comment
+        "An identifier the system assigns and under which it finds the digital object again, unique within that system, for example folder, UIDVALIDITY and UID of an IMAP message, or a file path. Together with dobj:heldBy it lets a consumer refer to the object without copying its content. A mail's Message-ID is not suitable: the same mail can lie twice in one mailbox."@en ,
+        "Eine Kennung, die das System vergibt und unter der es das digitale Objekt wiederfindet, eindeutig innerhalb dieses Systems, etwa Ordner, UIDVALIDITY und UID einer IMAP-Nachricht oder ein Dateipfad. Zusammen mit dobj:heldBy kann ein Abnehmer auf das Objekt verweisen, ohne seinen Inhalt zu kopieren. Die Message-ID einer Mail eignet sich nicht: dieselbe Mail kann zweimal in einem Postfach liegen."@de .
+
+dobj:hasPart
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range dobj:DigitalObject ;
+    rdfs:label "has part"@en , "hat Teil"@de ;
+    rdfs:comment
+        "A digital object contained in this one and addressable on its own, for example an attachment of a mail or a file in an archive. Structural containment only; whether one document is an enclosure to another in a legal sense is not stated here."@en ,
+        "Ein in diesem enthaltenes, einzeln ansprechbares digitales Objekt, etwa ein Anhang einer Mail oder eine Datei in einem Archiv. Nur der Aufbau; ob ein Dokument im fachlichen Sinn Anlage zu einem anderen ist, steht hier nicht."@de .
+
+dobj:mediaType
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:string ;
+    rdfs:label "media type"@en , "Medientyp"@de ;
+    rdfs:comment
+        "The form of the digital object as an IANA media type, for example message/rfc822 or application/pdf. Says nothing about the business meaning; that is dobj:category."@en ,
+        "Die Form des digitalen Objekts als IANA-Medientyp, etwa message/rfc822 oder application/pdf. Sagt nichts über die fachliche Bedeutung; die steht in dobj:category."@de .
+
+dobj:hasCapability
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:System ; rdfs:range dobj:Capability ;
+    rdfs:label "has capability"@en , "hat Fähigkeit"@de ;
+    rdfs:comment "A capability the system offers."@en , "Eine Fähigkeit, die das System bietet."@de .
+
+
+# --- Eigenschaften: Angaben / properties: statements about an object ---
+
+dobj:title
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:string ;
+    rdfs:label "title"@en , "Titel"@de ;
+    rdfs:comment
+        "The name the digital object carries in its system, for example the subject line of a mail or the name of a file."@en ,
+        "Der Name, den das digitale Objekt in seinem System trägt, etwa der Betreff einer Mail oder der Name einer Datei."@de .
+
+dobj:keyword
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:string ;
+    rdfs:label "keyword"@en , "Schlagwort"@de ;
+    rdfs:comment
+        "A keyword as the system stores it, in the system's own spelling, for example an IMAP keyword. A keyword is not interpreted; a rule may derive a dobj:category from it."@en ,
+        "Ein Schlagwort, so wie das System es speichert, in dessen Schreibweise, etwa ein IMAP-Schlagwort. Ein Schlagwort ist nicht gedeutet; eine Regel kann daraus eine dobj:category ableiten."@de .
+
+dobj:category
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range skos:Concept ;
+    rdfs:label "category"@en , "Kategorie"@de ;
+    rdfs:comment
+        "A concept from an open SKOS vocabulary that classifies the digital object by its business meaning, for example a document type. The ontology brings no categories of its own; they come from vocabularies such as the records taxonomy."@en ,
+        "Ein Konzept aus einem offenen SKOS-Vokabular, das das digitale Objekt fachlich einordnet, etwa ein Dokumenttyp. Die Ontologie bringt keine eigenen Kategorien mit; sie kommen aus Vokabularen wie der records-Taxonomie."@de .
+
+dobj:receivedAt
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:dateTime ;
+    rdfs:label "received at"@en , "empfangen am"@de ;
+    rdfs:comment "When the system received the digital object, as the system states it."@en , "Wann das System das digitale Objekt empfangen hat, so wie das System es angibt."@de .
+
+dobj:seen
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:boolean ;
+    rdfs:label "seen"@en , "gelesen"@de ;
+    rdfs:comment "Whether the digital object counts as read."@en , "Ob das digitale Objekt als gelesen gilt."@de .
+
+
+# --- Eigenschaften: Herkunft / properties: provenance ---
+
+dobj:reportedBy
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:SourceSet ; rdfs:range dobj:System ;
+    rdfs:label "reported by"@en , "gemeldet von"@de ;
+    rdfs:comment "The system whose statements the source set holds."@en , "Das System, dessen Angaben die Quellmenge hält."@de .
+
+dobj:derivedBy
+    a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DerivedSet ;
+    rdfs:label "derived by"@en , "abgeleitet von"@de ;
+    rdfs:comment "The rule whose statements the set holds. No range: the rule format is not part of this ontology."@en , "Die Regel, deren Angaben die Menge hält. Ohne Wertebereich: das Regelformat gehört nicht zu dieser Ontologie."@de .

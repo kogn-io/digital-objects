@@ -1,0 +1,46 @@
+# Beispiel 2: Ein Newsletter, den eine Regel falsch einordnet.
+# Die Regel hält die Mail für Werbung; ein Mensch lehnt das ab und setzt „Newsletter“ von Hand.
+# Ergebnis: Die Mail trägt nur ex:newsletter. Die Regelmenge bleibt unverändert, damit ablesbar
+# bleibt, was die Regel gesagt hat (D6). Die Kategorien sind ein erfundenes Sichtungsvokabular.
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dobj: <https://w3id.org/kognio/digital-objects/> .
+@prefix ex:   <https://example.org/> .
+
+{
+    ex:mailbox a dobj:System .
+    ex:inbox a dobj:Container ; dobj:inSystem ex:mailbox ; dobj:containerName "INBOX" .
+
+    ex:mailboxStatements a dobj:SourceSet ; dobj:reportedBy ex:mailbox .
+    ex:adRuleStatements a dobj:DerivedSet ; dobj:derivedBy ex:adRule .
+    ex:manualStatements a dobj:ManualSet .
+    ex:rejectedStatements a dobj:RejectionSet .
+
+    ex:triage a skos:ConceptScheme .
+    ex:advertising a skos:Concept ; skos:inScheme ex:triage ; skos:prefLabel "Advertising"@en , "Werbung"@de .
+    ex:newsletter a skos:Concept ; skos:inScheme ex:triage ; skos:prefLabel "Newsletter"@en , "Newsletter"@de .
+}
+
+ex:mailboxStatements {
+    ex:mail-0815 a dobj:DigitalObject ;
+        dobj:heldBy ex:mailbox ;
+        dobj:locatedIn ex:inbox ;
+        dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=815" ;
+        dobj:title "Neues aus dem Verein, Dezember" ;
+        dobj:mediaType "message/rfc822" ;
+        dobj:receivedAt "2026-12-19T07:00:00+01:00"^^xsd:dateTime ;
+        dobj:seen true .
+}
+
+ex:adRuleStatements {
+    ex:mail-0815 dobj:category ex:advertising .
+}
+
+ex:manualStatements {
+    ex:mail-0815 dobj:category ex:newsletter .
+}
+
+ex:rejectedStatements {
+    ex:mail-0815 dobj:category ex:advertising .
+}

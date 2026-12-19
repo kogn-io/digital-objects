@@ -1,0 +1,52 @@
+# Beispiel 1: Eine Mail mit PDF-Anhang in einem Postfach.
+# Das Postfach meldet Ort, Kennung, Betreff, Schlagwort, Empfangszeit und Gelesen-Stand (Quellmenge).
+# Eine Regel ordnet den Anhang als Rechnung ein (Regelmenge); die Kategorie kommt aus der records-Taxonomie.
+# Alle Instanzen sind erfunden.
+
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dobj: <https://w3id.org/kognio/digital-objects/> .
+@prefix dt:   <https://w3id.org/kognio/records/doctype/> .
+@prefix ex:   <https://example.org/> .
+
+# Standardgraph: Systeme, Ablageorte und die Mengen selbst.
+{
+    ex:mailbox a dobj:System ;
+        dobj:hasCapability ex:storesKeywords , ex:keepsSeenFlag .
+    ex:storesKeywords a dobj:Capability .
+    ex:keepsSeenFlag a dobj:Capability .
+
+    ex:inbox a dobj:Container ;
+        dobj:inSystem ex:mailbox ;
+        dobj:containerName "INBOX" .
+
+    ex:mailboxStatements a dobj:SourceSet ;
+        dobj:reportedBy ex:mailbox .
+
+    ex:invoiceRuleStatements a dobj:DerivedSet ;
+        dobj:derivedBy ex:invoiceRule .
+}
+
+# Was das Postfach über seine Objekte sagt, unverändert.
+ex:mailboxStatements {
+    ex:mail-4711 a dobj:DigitalObject ;
+        dobj:heldBy ex:mailbox ;
+        dobj:locatedIn ex:inbox ;
+        dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=4711" ;
+        dobj:title "Ihre Rechnung Nr. 2026-118" ;
+        dobj:keyword "$important" ;
+        dobj:mediaType "message/rfc822" ;
+        dobj:receivedAt "2026-12-18T09:15:00+01:00"^^xsd:dateTime ;
+        dobj:seen false ;
+        dobj:hasPart ex:mail-4711-part-2 .
+
+    ex:mail-4711-part-2 a dobj:DigitalObject ;
+        dobj:heldBy ex:mailbox ;
+        dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=4711/;SECTION=2" ;
+        dobj:title "rechnung-2026-118.pdf" ;
+        dobj:mediaType "application/pdf" .
+}
+
+# Was eine Regel daraus abgeleitet hat.
+ex:invoiceRuleStatements {
+    ex:mail-4711-part-2 dobj:category dt:invoice .
+}
