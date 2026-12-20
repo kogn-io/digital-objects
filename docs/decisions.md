@@ -53,8 +53,11 @@ Ein Merkmal ist kein Identitätsversprechen, sondern ein Hinweis: Es sagt nicht,
 sind, und es ersetzt die Kennung nicht. Die Kennung findet das Objekt im System wieder und ist dort
 eindeutig; ein Merkmal kann mehrere Objekte zugleich tragen (zwei Kopien derselben Mail) und hilft nur zu
 entscheiden, ob ein Objekt mit neuer Kennung ein schon bekanntes ist. Diese Entscheidung trifft der
-Abnehmer nach seinem eigenen Verfahren; fehlt das Merkmal oder passt es auf mehrere Objekte, behandelt er
-das Objekt als neu. Merkmale gelten nur innerhalb eines Systems: Derselbe Inhalt in zwei Systemen bleibt
+Abnehmer nach seinem eigenen Verfahren. Fehlt die mitgeführte Kennung oder passt sie auch mit den
+absichernden Angaben auf mehrere Objekte, behandelt er das Objekt als neu; wie er mehrere Treffer einer
+stabilen Kennung auflöst, entscheidet er selbst. „Kennung“ steht in beiden Namen, weil System bzw. Urheber
+den Wert als Kennung vergeben; für die Ontologie bleiben beide Merkmale, nicht Kennung im Sinn von
+`dobj:localIdentifier`. Merkmale gelten nur innerhalb eines Systems: Derselbe Inhalt in zwei Systemen bleibt
 zwei Objekte (D3). Wie ein Abnehmer für ein bestimmtes Medium wiedererkennt, steht bei ihm, nicht hier
 (`examples/moved-object.trig`).
 

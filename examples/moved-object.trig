@@ -3,8 +3,14 @@
 # "INBOX;UIDVALIDITY=1702/;UID=4711" und liegt jetzt in Archiv unter neuer Kennung. Das Postfach meldet
 # eine stabile Kennung (EMAILID nach RFC 8474), an der der Abnehmer die Mail wiedererkennt; er behält
 # deshalb die IRI ex:mail-4711, und die Kategorie aus seiner Handmenge gilt weiter.
+# Vor der Verschiebung meldete das Postfach:
+#     ex:mail-4711 dobj:locatedIn ex:inbox ;
+#         dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=4711" ;
+#         dobj:stableIdentifier "M6d99ac3275bb4e" .
 # Ein zweites Postfach bietet keine stabile Kennung. Dort meldet es die mitgeführte Kennung (Message-ID)
-# mit Empfangszeit und Größe; ob das reicht, entscheidet der Abnehmer nach seinem eigenen Verfahren.
+# mit Empfangszeit und Größe. Taucht nach einer Verschiebung ein Objekt mit neuer Kennung, aber gleicher
+# Message-ID, Empfangszeit und Größe auf, und passt genau ein bekanntes Objekt dazu, kann der Abnehmer es
+# als ex:mail-0042 wiedererkennen; fehlt die Message-ID oder passen mehrere, behandelt er es als neu.
 # Alle Instanzen sind erfunden.
 
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
