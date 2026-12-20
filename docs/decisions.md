@@ -8,7 +8,7 @@ draußen, auch wenn sie absehbar kommen (siehe README, „Bewusst nicht enthalte
 
 ## D2 Nur Klassen und Eigenschaften, keine Instanzen
 
-`vocab/` enthält das Schema. Konkrete Systeme, Ablageorte, Fähigkeiten und Objekte sind Instanzdaten der
+`vocab/` enthält das Schema. Konkrete Systeme, Container, Fähigkeiten und Objekte sind Instanzdaten der
 Anwendungen; Beispiele dafür stehen unter `examples/` und sind erfunden.
 
 ## D3 Alle Systeme sind gleichrangig; ein Objekt gehört zu genau einem System
@@ -25,13 +25,20 @@ digitalem Objekt und Record ist noch offen und wird erst modelliert, wenn ein Ab
 Deshalb ist `dobj:hasPart` nur Aufbau (Anhang einer Mail), nicht „Anlage zu“ im fachlichen Sinn, und das
 Alignment nennt `rico:Instantiation` nur als `rdfs:seeAlso`.
 
-## D5 Der Ablageort ist der Ort im System, nicht ein abgeleiteter Ort
+## D5 Der Container ist der Ort im System, nicht ein abgeleiteter Ort
 
-`dobj:Container` ist der Ordner oder das Verzeichnis, so wie das System es führt. Ein Ablageort, der aus der
-Bedeutung eines Dokuments folgt (etwa „Haushalt › Mobilität › Auto“), gehört in ein Fachvokabular.
+`dobj:Container` ist der Ordner oder das Verzeichnis, so wie das System es führt. Wohin ein Beleg gehört,
+leitet ein Abnehmer aus seiner Klassifikation in der [records-Taxonomie](https://github.com/kogn-io/records)
+(dort E39) und aus Platzierungsregeln ab (Präfix `plcm:`); beide beschreiben keinen Container eines
+Systems. Erst wenn das Zielsystem den berechneten Ort führt, ist er ein `dobj:Container` wie jeder andere.
+So hängt die Ontologie nicht davon ab, ob eine Ablage ein Baum, ein Mailordner oder ein Graph ist.
+
 System und lokale Kennung genügen, um ein Objekt wiederzufinden, ohne seinen Inhalt zu kopieren. Die
 Kennung vergibt das System und sie ist in ihm eindeutig, etwa Ordner, UIDVALIDITY und UID bei IMAP. Die
 Message-ID einer Mail ist dafür ungeeignet, weil dieselbe Mail zweimal in einem Postfach liegen kann.
+
+Übergeordnete Container nennt bisher nur `dobj:containerName` in der Schreibweise des Systems. Eine
+Eigenschaft für den übergeordneten Container kommt zusammen mit der Übertragung zwischen Systemen (D1).
 
 ## D6 Herkunft über benannte Graphen je Herkunft
 
@@ -47,8 +54,17 @@ steht im README unter „Abfragen“.
 - Ablehnungen liegen in einer eigenen Ablehnungsmenge, nicht in der Handmenge: ein benannter Graph kann
   in RDF 1.1 nicht zugleich gesetzte und abgelehnte Angaben tragen, ohne jede Angabe zu markieren.
   Handmengen und Ablehnungsmengen sind gleich aufgeteilt (je Person oder je Anwendung, wie der Abnehmer
-  es braucht). Wer eine Angabe setzt, nimmt sie aus der Ablehnung, und umgekehrt; so gewinnt immer die
-  jüngere Handlung.
+  es braucht).
+- Eine Ablehnung heißt „diese Angabe ist falsch“ und gilt deshalb für alle Abnehmer, nicht nur für den,
+  der sie geschrieben hat. Wer eine Angabe von Hand setzt, nimmt sie aus jeder Ablehnungsmenge, und wer
+  sie ablehnt, aus jeder Handmenge; so gewinnt überall die jüngere Handlung.
+- Die Korrektur nach einem Nein läuft über die Handmenge: Wer eine falsche Angabe ablehnt, setzt die
+  richtige von Hand (`examples/rejected-category.trig`).
+- Eine abgelehnte Angabe, die in einer Regelmenge steht, ist die Rückmeldung an die Regel: Regel R hat
+  sich bei Objekt X geirrt und sollte überarbeitet werden (`examples/rule-feedback.rq`). Eine abgelehnte
+  Angabe einer Quellmenge ist kein Regelfehler.
+- „Will ich nicht sehen“ ist keine Ablehnung. Eine Angabe auszublenden, ist Sache der Ansicht einer
+  Anwendung und gehört nicht in die Ablehnungsmenge, weil die Ablehnung für alle Abnehmer gilt.
 - Preis: Dieselbe Angabe kann in mehreren Mengen stehen; Abnehmer fassen Doppelte zusammen und ziehen die
   Ablehnungen ab. Wer über die Vereinigung aller Graphen liest, sieht auch Abgelehntes. Widersprechen sich
   zwei geltende Angaben bei einer einwertigen Eigenschaft (Hand sagt gelesen, Quelle ungelesen), setzt die

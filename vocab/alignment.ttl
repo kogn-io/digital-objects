@@ -36,7 +36,7 @@ dobj:DigitalObject  rdfs:subClassOf prov:Entity .
 dobj:DigitalObject  rdfs:seeAlso premis:Object , rico:Instantiation .
 # Ein System macht Angaben über seine Objekte und ist damit Urheber der Quellmenge.
 dobj:System         rdfs:subClassOf prov:Agent .
-# rico:RecordSet ist eine fachlich gebildete Gruppe von Records, ein Ablageort nur der Ort im System.
+# rico:RecordSet ist eine fachlich gebildete Gruppe von Records, ein Container nur der Ort im System.
 dobj:Container      rdfs:seeAlso rico:RecordSet .
 # prov:Bundle hält Provenienzbeschreibungen; eine Herkunftsmenge hält Angaben über Objekte.
 dobj:ProvenanceSet  rdfs:subClassOf prov:Entity ;

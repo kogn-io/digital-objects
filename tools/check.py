@@ -6,7 +6,8 @@ Checks:
 - every dobj term used in alignment.ttl or in an example is defined in ontology.ttl;
 - in examples, object properties point to resources and datatype properties carry a literal of their range;
 - every named graph in an example is typed in the default graph as a provenance set or a rejection set;
-- examples/holding-categories.rq returns exactly the expected categories for rejected-category.trig.
+- examples/holding-categories.rq returns exactly the expected categories for rejected-category.trig;
+- examples/rule-feedback.rq returns exactly the rejected rule statement of rejected-category.trig.
 """
 import shutil
 import sys
@@ -67,6 +68,7 @@ object_props = set(ontology.subjects(RDF.type, OWL.ObjectProperty))
 datatype_props = {p: ontology.value(p, RDFS.range) for p in ontology.subjects(RDF.type, OWL.DatatypeProperty)}
 set_types = {DOBJ.SourceSet, DOBJ.ManualSet, DOBJ.DerivedSet, DOBJ.RejectionSet}
 query = (ROOT / "examples" / "holding-categories.rq").read_text()
+feedback_query = (ROOT / "examples" / "rule-feedback.rq").read_text()
 
 for path in sorted((ROOT / "examples").glob("*.trig")):
     data = Dataset()
@@ -99,6 +101,10 @@ for path in sorted((ROOT / "examples").glob("*.trig")):
         expected = {(str(EX["mail-0815"]), str(EX.newsletter))}
         if result != expected:
             errors.append(f"{path.name}: holding-categories.rq returned {sorted(result)}, expected {sorted(expected)}")
+        result = {tuple(str(v) for v in r) for r in data.query(feedback_query)}
+        expected = {(str(EX.adRule), str(EX["mail-0815"]), str(DOBJ.category), str(EX.advertising))}
+        if result != expected:
+            errors.append(f"{path.name}: rule-feedback.rq returned {sorted(result)}, expected {sorted(expected)}")
 
 if errors:
     print("\n".join(sorted(set(errors))), file=sys.stderr)

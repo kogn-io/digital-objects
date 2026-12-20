@@ -24,13 +24,14 @@ https://kogn-io.github.io/digital-objects/vocab/alignment.ttl
 | `vocab/alignment.ttl` | Verknüpfung mit PREMIS 3, PROV-O, RiC-O 1.1 und DCTERMS |
 | `examples/*.trig` | erfundene Beispieldaten, geprüft wie die Vokabulare |
 | `examples/holding-categories.rq` | Abfrage der geltenden Kategorien (siehe „Abfragen“) |
+| `examples/rule-feedback.rq` | Abfrage, bei welchen Objekten sich eine Regel geirrt hat (siehe „Abfragen“) |
 | `docs/decisions.md` | Entscheidungen mit Begründung |
 
 ## Modell in Kürze
 
 - Ein **System** (`dobj:System`) hält **digitale Objekte** (`dobj:DigitalObject`), etwa ein Postfach
   seine Mails. Jedes Objekt hat im System eine **lokale Kennung**, die das System vergibt, und liegt an
-  einem oder mehreren **Ablageorten** (`dobj:Container`). Ein Objekt kann weitere enthalten
+  einem oder mehreren **Containern** (`dobj:Container`). Ein Objekt kann weitere enthalten
   (`dobj:hasPart`), etwa eine Mail ihren Anhang.
 - Angaben über ein Objekt (Titel, Schlagwort, Kategorie, Empfangszeit, Gelesen-Stand) stehen in
   **Herkunftsmengen**: benannten Graphen je Herkunft, im Standardgraphen typisiert. Was das System selbst
@@ -62,12 +63,36 @@ SELECT DISTINCT ?object ?category WHERE {
 `rdfs:subClassOf*` braucht die Ontologie im Standardgraphen; ohne sie die drei Unterklassen aufzählen.
 Ein benannter Graph ohne Typ im Standardgraphen zählt nicht.
 
+Eine Ablehnung heißt „diese Angabe ist falsch“ und gilt für alle Abnehmer. Die Korrektur läuft über die
+Handmenge: Wer eine falsche Angabe ablehnt, setzt die richtige von Hand. Was eine Anwendung nur nicht
+anzeigen will, gehört in ihre Ansicht, nicht in eine Ablehnungsmenge.
+
+Abgelehnte Angaben einer Regelmenge sind die Rückmeldung an die Regel: Sie zeigen, bei welchem Objekt sich
+eine Regel geirrt hat (`examples/rule-feedback.rq`). Abgelehnte Angaben einer Quellmenge sind kein
+Regelfehler und erscheinen dort nicht.
+
+```sparql
+SELECT DISTINCT ?rule ?object ?property ?value WHERE {
+    ?derived a dobj:DerivedSet ; dobj:derivedBy ?rule .
+    ?rejection a dobj:RejectionSet .
+    GRAPH ?derived { ?object ?property ?value }
+    GRAPH ?rejection { ?object ?property ?value }
+}
+```
+
 ## Bewusst nicht enthalten
 
 Eine Klasse kommt erst hinein, wenn ein Abnehmer sie braucht (D1). Noch offen und daher draußen:
-Absender und weitere Nachrichtenfelder, Versionen eines Objekts, die Übertragung zwischen Systemen,
-Bestände, die mehrere Systeme zusammenfassen, das Verhältnis zwischen digitalem Objekt und Record sowie
-ein Regelformat.
+weitere Nachrichtenfelder, Versionen eines Objekts, die Übertragung zwischen Systemen und mit ihr der
+übergeordnete Container (D5), das Verhältnis zwischen digitalem Objekt und Record sowie ein Regelformat.
+
+Bewusst nicht hier:
+
+- **Absender:** eine Rolle am Beleg, die die records-Taxonomie führt (dort E40); bei einem
+  weitergeleiteten Anhang ist der Aussteller Absender, nicht der Weiterleitende.
+- **Bestände über mehrere Systeme:** Wer Objekte aus mehreren Systemen sammelt, ist selbst ein System (D3).
+- **Platzierungsregeln:** Wohin ein Beleg gehört, folgt aus seiner Klassifikation in records und aus
+  Platzierungsregeln (`plcm:`), nicht aus dieser Ontologie (D5).
 
 ## Prüfen
 

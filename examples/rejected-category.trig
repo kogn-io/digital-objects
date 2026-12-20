@@ -2,6 +2,8 @@
 # Die Regel hält die Mail für Werbung; ein Mensch lehnt das ab und setzt „Newsletter“ von Hand.
 # Ergebnis: Die Mail trägt nur ex:newsletter. Die Regelmenge bleibt unverändert, damit ablesbar
 # bleibt, was die Regel gesagt hat (D6). Die Kategorien sind ein erfundenes Sichtungsvokabular.
+# Außerdem lehnt der Mensch ein Schlagwort ab, das ein anderes Programm falsch gesetzt hat: eine abgelehnte
+# Angabe der Quellmenge, kein Regelfehler; examples/rule-feedback.rq meldet nur die Regelangabe.
 
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
@@ -30,7 +32,8 @@ ex:mailboxStatements {
         dobj:title "Neues aus dem Verein, Dezember" ;
         dobj:mediaType "message/rfc822" ;
         dobj:receivedAt "2026-12-19T07:00:00+01:00"^^xsd:dateTime ;
-        dobj:seen true .
+        dobj:seen true ;
+        dobj:keyword "$Invoice" .
 }
 
 ex:adRuleStatements {
@@ -42,5 +45,6 @@ ex:manualStatements {
 }
 
 ex:rejectedStatements {
-    ex:mail-0815 dobj:category ex:advertising .
+    ex:mail-0815 dobj:category ex:advertising ;
+        dobj:keyword "$Invoice" .
 }
