@@ -6,6 +6,8 @@ Checks:
 - every dobj term used in alignment.ttl or in an example is defined in ontology.ttl;
 - in examples, object properties point to resources and datatype properties carry a literal of their range;
 - every named graph in an example is typed in the default graph as a provenance set or a rejection set;
+- recognition hints (dobj:stableIdentifier, dobj:carriedIdentifier) appear only in source sets, because
+  only the system reports them (D5);
 - examples/holding-categories.rq returns exactly the expected categories for rejected-category.trig;
 - examples/rule-feedback.rq returns exactly the rejected rule statement of rejected-category.trig.
 """
@@ -67,6 +69,7 @@ for path in sorted((ROOT / "vocab").glob("*.ttl")):
 object_props = set(ontology.subjects(RDF.type, OWL.ObjectProperty))
 datatype_props = {p: ontology.value(p, RDFS.range) for p in ontology.subjects(RDF.type, OWL.DatatypeProperty)}
 set_types = {DOBJ.SourceSet, DOBJ.ManualSet, DOBJ.DerivedSet, DOBJ.RejectionSet}
+recognition_hints = {DOBJ.stableIdentifier, DOBJ.carriedIdentifier}
 query = (ROOT / "examples" / "holding-categories.rq").read_text()
 feedback_query = (ROOT / "examples" / "rule-feedback.rq").read_text()
 
@@ -94,6 +97,9 @@ for path in sorted((ROOT / "examples").glob("*.trig")):
             continue
         if not set(default.objects(name, RDF.type)) & set_types:
             errors.append(f"{path.name}: named graph {name} is not typed as a provenance or rejection set")
+    for s, p, o, g in data.quads():
+        if p in recognition_hints and (g, RDF.type, DOBJ.SourceSet) not in default:
+            errors.append(f"{path.name}: {p} may only appear in a source set, found in {g}")
     if path.name == "rejected-category.trig":
         for triple in ontology:  # rdfs:subClassOf* in the query needs the ontology
             default.add(triple)

@@ -1,0 +1,59 @@
+# Beispiel 4: Ein Objekt wechselt im selben System den Container (D5).
+# Stand nach der Verschiebung. Die Mail ex:mail-4711 lag in INBOX mit der Kennung
+# "INBOX;UIDVALIDITY=1702/;UID=4711" und liegt jetzt in Archiv unter neuer Kennung. Das Postfach meldet
+# eine stabile Kennung (EMAILID nach RFC 8474), an der der Abnehmer die Mail wiedererkennt; er behält
+# deshalb die IRI ex:mail-4711, und die Kategorie aus seiner Handmenge gilt weiter.
+# Vor der Verschiebung meldete das Postfach:
+#     ex:mail-4711 dobj:locatedIn ex:inbox ;
+#         dobj:localIdentifier "INBOX;UIDVALIDITY=1702/;UID=4711" ;
+#         dobj:stableIdentifier "M6d99ac3275bb4e" .
+# Ein zweites Postfach bietet keine stabile Kennung. Dort meldet es die mitgeführte Kennung (Message-ID)
+# mit Empfangszeit und Größe. Taucht nach einer Verschiebung ein Objekt mit neuer Kennung, aber gleicher
+# Message-ID, Empfangszeit und Größe auf, und passt genau ein bekanntes Objekt dazu, kann der Abnehmer es
+# als ex:mail-0042 wiedererkennen; fehlt die Message-ID oder passen mehrere, behandelt er es als neu.
+# Alle Instanzen sind erfunden.
+
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dobj: <https://w3id.org/kognio/digital-objects/> .
+@prefix dt:   <https://w3id.org/kognio/records/doctype/> .
+@prefix ex:   <https://example.org/> .
+
+{
+    ex:mailbox a dobj:System .
+    ex:archive a dobj:Container ; dobj:inSystem ex:mailbox ; dobj:containerName "Archiv" .
+
+    ex:otherMailbox a dobj:System .
+    ex:otherInbox a dobj:Container ; dobj:inSystem ex:otherMailbox ; dobj:containerName "INBOX" .
+
+    ex:mailboxStatements a dobj:SourceSet ; dobj:reportedBy ex:mailbox .
+    ex:otherMailboxStatements a dobj:SourceSet ; dobj:reportedBy ex:otherMailbox .
+    ex:annasStatements a dobj:ManualSet .
+}
+
+# Neue Kennung und neuer Container, dieselbe stabile Kennung wie vor der Verschiebung.
+ex:mailboxStatements {
+    ex:mail-4711 a dobj:DigitalObject ;
+        dobj:heldBy ex:mailbox ;
+        dobj:locatedIn ex:archive ;
+        dobj:localIdentifier "Archiv;UIDVALIDITY=3310/;UID=52" ;
+        dobj:stableIdentifier "M6d99ac3275bb4e" ;
+        dobj:title "Ihre Rechnung Nr. 2026-118" ;
+        dobj:mediaType "message/rfc822" .
+}
+
+# Hängt an der IRI, nicht an der Kennung, und übersteht deshalb die Verschiebung.
+ex:annasStatements {
+    ex:mail-4711 dobj:category dt:invoice .
+}
+
+# Ohne stabile Kennung: mitgeführte Kennung, abgesichert über Empfangszeit und Größe.
+ex:otherMailboxStatements {
+    ex:mail-0042 a dobj:DigitalObject ;
+        dobj:heldBy ex:otherMailbox ;
+        dobj:locatedIn ex:otherInbox ;
+        dobj:localIdentifier "INBOX;UIDVALIDITY=88/;UID=42" ;
+        dobj:carriedIdentifier "<20261218091500.4711@rechnung.example.org>" ;
+        dobj:receivedAt "2026-12-18T09:15:00+01:00"^^xsd:dateTime ;
+        dobj:size "48213"^^xsd:nonNegativeInteger ;
+        dobj:mediaType "message/rfc822" .
+}

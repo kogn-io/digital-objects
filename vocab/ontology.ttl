@@ -137,6 +137,22 @@ dobj:localIdentifier
         "An identifier the system assigns and under which it finds the digital object again, unique within that system, for example folder, UIDVALIDITY and UID of an IMAP message, or a file path. Together with dobj:heldBy it lets a consumer refer to the object without copying its content. A mail's Message-ID is not suitable: the same mail can lie twice in one mailbox."@en ,
         "Eine Kennung, die das System vergibt und unter der es das digitale Objekt wiederfindet, eindeutig innerhalb dieses Systems, etwa Ordner, UIDVALIDITY und UID einer IMAP-Nachricht oder ein Dateipfad. Zusammen mit dobj:heldBy kann ein Abnehmer auf das Objekt verweisen, ohne seinen Inhalt zu kopieren. Die Message-ID einer Mail eignet sich nicht: dieselbe Mail kann zweimal in einem Postfach liegen."@de .
 
+dobj:stableIdentifier
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:string ;
+    rdfs:label "stable identifier"@en , "stabile Kennung"@de ;
+    rdfs:comment
+        "An identifier the system assigns that stays the same when the digital object moves to another container of the same system, for example the EMAILID of an IMAP message (RFC 8474). A hint that lets a consumer recognise an object whose dobj:localIdentifier changed, not a promise of identity: several objects may carry the same value, for example two copies of one mail. Only meaningful within one system. The first recognition hint where the system offers one; how to resolve several objects with the same value is up to the consumer."@en ,
+        "Eine Kennung, die das System vergibt und die gleich bleibt, wenn das digitale Objekt in einen anderen Container desselben Systems wandert, etwa die EMAILID einer IMAP-Nachricht (RFC 8474). Ein Hinweis, an dem ein Abnehmer ein Objekt wiedererkennt, dessen dobj:localIdentifier sich geändert hat, kein Identitätsversprechen: mehrere Objekte können denselben Wert tragen, etwa zwei Kopien einer Mail. Nur innerhalb eines Systems aussagekräftig. Das erste Wiedererkennungsmerkmal, wo das System eines anbietet; wie mehrere Objekte mit demselben Wert aufzulösen sind, entscheidet der Abnehmer."@de .
+
+dobj:carriedIdentifier
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:string ;
+    rdfs:label "carried identifier"@en , "mitgeführte Kennung"@de ;
+    rdfs:comment
+        "An identifier the digital object carries in its own content, assigned by whoever created it and not by the system, for example the Message-ID of a mail. A hint for recognising an object after a move within its system where the system offers no dobj:stableIdentifier. Not sufficient on its own: copies share it, and it may be missing. A consumer backs it up with further statements, for example dobj:receivedAt and dobj:size, and treats the object as new if the identifier is missing or fits several objects."@en ,
+        "Eine Kennung, die das digitale Objekt in seinem Inhalt mitbringt und die sein Urheber vergibt, nicht das System, etwa die Message-ID einer Mail. Ein Hinweis, um ein Objekt nach einer Verschiebung in seinem System wiederzuerkennen, wo das System keine dobj:stableIdentifier anbietet. Allein nicht ausreichend: Kopien teilen sie, und sie kann fehlen. Ein Abnehmer sichert sie mit weiteren Angaben ab, etwa dobj:receivedAt und dobj:size, und behandelt das Objekt als neu, wenn die Kennung fehlt oder auf mehrere Objekte passt."@de .
+
 dobj:hasPart
     a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
     rdfs:domain dobj:DigitalObject ; rdfs:range dobj:DigitalObject ;
@@ -152,6 +168,12 @@ dobj:mediaType
     rdfs:comment
         "The form of the digital object as an IANA media type, for example message/rfc822 or application/pdf. Says nothing about the business meaning; that is dobj:category."@en ,
         "Die Form des digitalen Objekts als IANA-Medientyp, etwa message/rfc822 oder application/pdf. Sagt nichts über die fachliche Bedeutung; die steht in dobj:category."@de .
+
+dobj:size
+    a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
+    rdfs:domain dobj:DigitalObject ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "size"@en , "Größe"@de ;
+    rdfs:comment "The size of the digital object in bytes, as the system states it."@en , "Die Größe des digitalen Objekts in Byte, so wie das System sie angibt."@de .
 
 dobj:hasCapability
     a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
