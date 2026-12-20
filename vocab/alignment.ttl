@@ -12,8 +12,9 @@
 # Kategorie, DCTERMS für Metadaten); alles andere steht hier.
 # rdfs:subClassOf und rdfs:subPropertyOf nur, wo die Bedeutung voll deckt. Verwandte Begriffe, die
 # enger oder anders gefasst sind, nur als rdfs:seeAlso, damit kein Reasoner falsche Typen folgert.
-# Kein Bezug: Container (nur seeAlso), Capability, ManualSet, DerivedSet, RejectionSet, heldBy, locatedIn,
-# inSystem, containerName, hasCapability, keyword, category, receivedAt, seen, derivedBy (Eigenbau).
+# Kein Bezug: Container und size (nur seeAlso), Capability, ManualSet, DerivedSet, RejectionSet, heldBy,
+# locatedIn, inSystem, containerName, hasCapability, keyword, category, receivedAt, seen, derivedBy,
+# stableIdentifier, carriedIdentifier (Eigenbau).
 # Stand: Entwurf, IRIs instabil bis 1.0.
 
 dobj:alignment
@@ -48,6 +49,10 @@ dobj:mediaType       rdfs:subPropertyOf dcterms:format .
 dobj:localIdentifier rdfs:subPropertyOf dcterms:identifier .
 dobj:title           rdfs:subPropertyOf dcterms:title .
 dobj:reportedBy      rdfs:subPropertyOf prov:wasAttributedTo .
+# premis:size gilt nur für premis:File und premis:Bitstream; als Obereigenschaft machte sie jede Mail zur Datei.
+dobj:size            rdfs:seeAlso premis:size .
+# Stabile und mitgeführte Kennung sind nicht dcterms:identifier: ihren Wert können mehrere Objekte
+# zugleich tragen (zwei Kopien einer Mail), sie verweisen also nicht eindeutig auf ein Objekt (D5).
 # Kategorie ist nicht dcterms:subject: „Rechnung“ ist eine Art, kein Thema.
 # abgeleitet von bleibt ohne Bezug: prov:wasAttributedTo machte die Regel zum prov:Agent,
 # und welche PROV-Klasse eine Regel ist, entscheidet erst das Regelformat.

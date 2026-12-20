@@ -37,6 +37,27 @@ System und lokale Kennung genügen, um ein Objekt wiederzufinden, ohne seinen In
 Kennung vergibt das System und sie ist in ihm eindeutig, etwa Ordner, UIDVALIDITY und UID bei IMAP. Die
 Message-ID einer Mail ist dafür ungeeignet, weil dieselbe Mail zweimal in einem Postfach liegen kann.
 
+Verschiebt das System ein Objekt in einen anderen Container, kann sich seine Kennung ändern (bei IMAP
+Ordner und UID). Das Objekt bleibt dasselbe: Seine IRI vergibt der Abnehmer, und an ihr hängen die
+Angaben aus Hand- und Regelmengen, etwa eine Bewertung. Damit ein Abnehmer dasselbe Objekt nach einer
+Verschiebung im selben System wiedererkennt, meldet das System Wiedererkennungsmerkmale in seiner
+Quellmenge:
+
+- `dobj:stableIdentifier`: eine Kennung, die das System selbst vergibt und die beim Verschieben im System
+  gleich bleibt, etwa die EMAILID nach RFC 8474 (IMAP OBJECTID). Erstes Merkmal, wenn das System sie anbietet.
+- `dobj:carriedIdentifier`: eine Kennung, die das Objekt in seinem Inhalt mitbringt und die nicht das
+  System vergibt, etwa die Message-ID. Allein nicht ausreichend, weil Kopien sie teilen; ein Abnehmer
+  sichert sie mit weiteren Angaben ab, etwa `dobj:receivedAt` und `dobj:size`.
+
+Ein Merkmal ist kein Identitätsversprechen, sondern ein Hinweis: Es sagt nicht, dass zwei Objekte dasselbe
+sind, und es ersetzt die Kennung nicht. Die Kennung findet das Objekt im System wieder und ist dort
+eindeutig; ein Merkmal kann mehrere Objekte zugleich tragen (zwei Kopien derselben Mail) und hilft nur zu
+entscheiden, ob ein Objekt mit neuer Kennung ein schon bekanntes ist. Diese Entscheidung trifft der
+Abnehmer nach seinem eigenen Verfahren; fehlt das Merkmal oder passt es auf mehrere Objekte, behandelt er
+das Objekt als neu. Merkmale gelten nur innerhalb eines Systems: Derselbe Inhalt in zwei Systemen bleibt
+zwei Objekte (D3). Wie ein Abnehmer für ein bestimmtes Medium wiedererkennt, steht bei ihm, nicht hier
+(`examples/moved-object.trig`).
+
 Übergeordnete Container nennt bisher nur `dobj:containerName` in der Schreibweise des Systems. Eine
 Eigenschaft für den übergeordneten Container kommt zusammen mit der Übertragung zwischen Systemen (D1).
 

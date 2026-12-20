@@ -33,6 +33,10 @@ https://kogn-io.github.io/digital-objects/vocab/alignment.ttl
   seine Mails. Jedes Objekt hat im System eine **lokale Kennung**, die das System vergibt, und liegt an
   einem oder mehreren **Containern** (`dobj:Container`). Ein Objekt kann weitere enthalten
   (`dobj:hasPart`), etwa eine Mail ihren Anhang.
+- Wandert ein Objekt im System in einen anderen Container, kann sich seine Kennung ändern; das Objekt
+  bleibt dasselbe. Wiedererkennen lässt es sich an einer **stabilen Kennung** (`dobj:stableIdentifier`),
+  sonst an einer **mitgeführten Kennung** (`dobj:carriedIdentifier`) samt weiteren Angaben. Beides sind
+  Hinweise, keine Identitätsversprechen (D5).
 - Angaben über ein Objekt (Titel, Schlagwort, Kategorie, Empfangszeit, Gelesen-Stand) stehen in
   **Herkunftsmengen**: benannten Graphen je Herkunft, im Standardgraphen typisiert. Was das System selbst
   meldet, liegt in einer **Quellmenge**, was ein Mensch setzt in einer **Handmenge**, was eine Regel
