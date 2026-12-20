@@ -1,0 +1,12 @@
+# Rückmeldung an die Regeln: welche Regel hat sich bei welchem Objekt geirrt (D6)?
+# Eine Angabe, die in einer Regelmenge und in einer Ablehnungsmenge steht, ist ein Irrtum ihrer Regel
+# und ein Anlass, die Regel zu überarbeiten. Abgelehnte Angaben einer Quellmenge sind kein Regelfehler
+# und erscheinen hier nicht.
+PREFIX dobj: <https://w3id.org/kognio/digital-objects/>
+
+SELECT DISTINCT ?rule ?object ?property ?value WHERE {
+    ?derived a dobj:DerivedSet ; dobj:derivedBy ?rule .
+    ?rejection a dobj:RejectionSet .
+    GRAPH ?derived { ?object ?property ?value }
+    GRAPH ?rejection { ?object ?property ?value }
+}

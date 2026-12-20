@@ -45,7 +45,7 @@ dobj:DigitalObject
 
 dobj:Container
     a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
-    rdfs:label "Container"@en , "Ablageort"@de ;
+    rdfs:label "Container"@en , "Container"@de ;
     rdfs:comment
         "A place inside one system in which digital objects lie, for example a mailbox folder or a directory. The place as the system keeps it, not a place derived from the meaning of the object."@en ,
         "Ein Ort innerhalb eines Systems, an dem digitale Objekte liegen, etwa ein Postfachordner oder ein Verzeichnis. Der Ort so, wie das System ihn führt, nicht ein aus der Bedeutung des Objekts abgeleiteter Ort."@de .
@@ -78,8 +78,8 @@ dobj:ManualSet
     rdfs:subClassOf dobj:ProvenanceSet ;
     rdfs:label "Set of manual statements"@en , "Handmenge"@de ;
     rdfs:comment
-        "The statements a person has set by hand. One or more; how they are split (per person, per application) is up to the consumer. Setting a statement by hand removes it from every rejection set of the same consumer."@en ,
-        "Die Angaben, die ein Mensch von Hand gesetzt hat. Eine oder mehrere; wie sie aufgeteilt sind (je Person, je Anwendung), entscheidet der Abnehmer. Wer eine Angabe von Hand setzt, nimmt sie aus jeder Ablehnungsmenge desselben Abnehmers."@de .
+        "The statements a person has set by hand. One or more; how they are split (per person, per application) is up to the consumer. Setting a statement by hand removes it from every rejection set, whichever consumer wrote it; the more recent action wins. A wrong statement is corrected by rejecting it and setting the right one in a manual set."@en ,
+        "Die Angaben, die ein Mensch von Hand gesetzt hat. Eine oder mehrere; wie sie aufgeteilt sind (je Person, je Anwendung), entscheidet der Abnehmer. Wer eine Angabe von Hand setzt, nimmt sie aus jeder Ablehnungsmenge, gleich welcher Abnehmer sie geschrieben hat; die jüngere Handlung gewinnt. Eine falsche Angabe wird korrigiert, indem man sie ablehnt und die richtige in eine Handmenge setzt."@de .
 
 dobj:DerivedSet
     a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
@@ -93,8 +93,8 @@ dobj:RejectionSet
     a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
     rdfs:label "Rejection set"@en , "Ablehnungsmenge"@de ;
     rdfs:comment
-        "The statements a person has rejected by hand. A statement in a rejection set does not hold, whatever provenance set it also lies in; this includes statements of a source set, for example a keyword the person does not want to see. One or more, split like manual sets. Rejecting a statement removes it from every manual set of the same consumer. Not a provenance set: it removes statements, it does not add them."@en ,
-        "Die Angaben, die ein Mensch von Hand abgelehnt hat. Eine Angabe in einer Ablehnungsmenge gilt nicht, gleich in welcher Herkunftsmenge sie außerdem steht; das schließt Angaben einer Quellmenge ein, etwa ein Schlagwort, das der Mensch nicht sehen will. Eine oder mehrere, aufgeteilt wie die Handmengen. Wer eine Angabe ablehnt, nimmt sie aus jeder Handmenge desselben Abnehmers. Keine Herkunftsmenge: sie nimmt Angaben weg, statt welche hinzuzufügen."@de .
+        "The statements a person has rejected by hand as wrong. A statement in a rejection set does not hold for any consumer, whatever provenance set it also lies in; this includes statements of a source set, for example a keyword another program set on the wrong mail. One or more, split like manual sets. Rejecting a statement removes it from every manual set; the more recent action wins. A rejected statement of a derived set is feedback that its rule erred on this object. Hiding a statement a person does not want to see is a matter of the application's view and does not belong in a rejection set. Not a provenance set: it removes statements, it does not add them."@en ,
+        "Die Angaben, die ein Mensch von Hand als falsch abgelehnt hat. Eine Angabe in einer Ablehnungsmenge gilt für keinen Abnehmer, gleich in welcher Herkunftsmenge sie außerdem steht; das schließt Angaben einer Quellmenge ein, etwa ein Schlagwort, das ein anderes Programm an die falsche Mail gesetzt hat. Eine oder mehrere, aufgeteilt wie die Handmengen. Wer eine Angabe ablehnt, nimmt sie aus jeder Handmenge; die jüngere Handlung gewinnt. Eine abgelehnte Angabe einer Regelmenge ist die Rückmeldung, dass sich ihre Regel bei diesem Objekt geirrt hat. Eine Angabe auszublenden, die ein Mensch nicht sehen will, ist Sache der Ansicht einer Anwendung und gehört nicht in eine Ablehnungsmenge. Keine Herkunftsmenge: sie nimmt Angaben weg, statt welche hinzuzufügen."@de .
 
 
 # --- Eigenschaften: Ort und Aufbau / properties: location and structure ---
@@ -113,21 +113,21 @@ dobj:locatedIn
     rdfs:label "located in"@en , "liegt in"@de ;
     rdfs:comment
         "The container in which the digital object lies in its system. Several values where the system allows it, for example mail labels."@en ,
-        "Der Ablageort, an dem das digitale Objekt in seinem System liegt. Mehrere Werte, wo das System es zulässt, etwa bei Mail-Labels."@de .
+        "Der Container, in dem das digitale Objekt in seinem System liegt. Mehrere Werte, wo das System es zulässt, etwa bei Mail-Labels."@de .
 
 dobj:inSystem
     a owl:ObjectProperty ; rdfs:isDefinedBy dobj:ontology ;
     rdfs:domain dobj:Container ; rdfs:range dobj:System ;
-    rdfs:label "in system"@en , "Ablageort in"@de ;
-    rdfs:comment "The system to which the container belongs."@en , "Das System, zu dem der Ablageort gehört."@de .
+    rdfs:label "in system"@en , "in System"@de ;
+    rdfs:comment "The system to which the container belongs."@en , "Das System, zu dem der Container gehört."@de .
 
 dobj:containerName
     a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;
     rdfs:domain dobj:Container ; rdfs:range xsd:string ;
-    rdfs:label "container name"@en , "Name des Ablageorts"@de ;
+    rdfs:label "container name"@en , "Name des Containers"@de ;
     rdfs:comment
         "The full name under which the system knows the container, including its parents as the system writes them, for example INBOX/Invoices or /home/a/insurance."@en ,
-        "Der vollständige Name, unter dem das System den Ablageort kennt, mit den übergeordneten Orten in der Schreibweise des Systems, etwa INBOX/Rechnungen oder /home/a/versicherung."@de .
+        "Der vollständige Name, unter dem das System den Container kennt, mit den übergeordneten Containern in der Schreibweise des Systems, etwa INBOX/Rechnungen oder /home/a/versicherung."@de .
 
 dobj:localIdentifier
     a owl:DatatypeProperty ; rdfs:isDefinedBy dobj:ontology ;

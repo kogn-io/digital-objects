@@ -1,2 +1,6 @@
 _site/
 __pycache__/
+# Eclipse
+.project
+.classpath
+bin/

@@ -8,7 +8,7 @@
 @prefix dt:   <https://w3id.org/kognio/records/doctype/> .
 @prefix ex:   <https://example.org/> .
 
-# Standardgraph: Systeme, Ablageorte und die Mengen selbst.
+# Standardgraph: Systeme, Container und die Mengen selbst.
 {
     ex:mailbox a dobj:System ;
         dobj:hasCapability ex:storesKeywords , ex:keepsSeenFlag .
