@@ -33,15 +33,15 @@ dobj:System
     a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
     rdfs:label "System"@en , "System"@de ;
     rdfs:comment
-        "Something that holds digital objects and can be addressed from outside, for example a mailbox or a file system. All systems are peers; none is the master copy of another."@en ,
-        "Etwas, das digitale Objekte hält und von außen ansprechbar ist, etwa ein Postfach oder ein Dateisystem. Alle Systeme sind gleichrangig; keines ist die Hauptkopie eines anderen."@de .
+        "Something that holds digital objects and can be addressed from outside, for example a mailbox, a file system or an application's own store. All systems are peers; none is the master copy of another."@en ,
+        "Etwas, das digitale Objekte hält und von außen ansprechbar ist, etwa ein Postfach, ein Dateisystem oder der eigene Speicher einer Anwendung. Alle Systeme sind gleichrangig; keines ist die Hauptkopie eines anderen."@de .
 
 dobj:DigitalObject
     a owl:Class ; rdfs:isDefinedBy dobj:ontology ;
     rdfs:label "Digital object"@en , "Digitales Objekt"@de ;
     rdfs:comment
-        "A self-contained piece of information that its system can address on its own, for example a mail, an attachment or a file. May contain further digital objects. Whether a digital object is evidence of something (a record) is not stated by this ontology."@en ,
-        "Ein in sich geschlossenes Stück Information, das sein System einzeln ansprechen kann, etwa eine Mail, ein Anhang oder eine Datei. Kann weitere digitale Objekte enthalten. Ob ein digitales Objekt etwas belegt (ein Record ist), legt diese Ontologie nicht fest."@de .
+        "A self-contained carrier of information that its system can address on its own, for example a mail, an attachment or a file. May contain further digital objects. May contain one or more records; what a record is, is defined by the records taxonomy, not by this ontology."@en ,
+        "Ein in sich geschlossener Träger von Information, den sein System einzeln ansprechen kann, etwa eine Mail, ein Anhang oder eine Datei. Kann weitere digitale Objekte enthalten. Kann einen oder mehrere Records enthalten; was ein Record ist, erklärt die records-Taxonomie, nicht diese Ontologie."@de .
 
 dobj:Container
     a owl:Class ; rdfs:isDefinedBy dobj:ontology ;

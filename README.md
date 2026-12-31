@@ -33,6 +33,8 @@ https://kogn-io.github.io/digital-objects/vocab/alignment.ttl
   seine Mails. Jedes Objekt hat im System eine **lokale Kennung**, die das System vergibt, und liegt an
   einem oder mehreren **Containern** (`dobj:Container`). Ein Objekt kann weitere enthalten
   (`dobj:hasPart`), etwa eine Mail ihren Anhang.
+- Ein digitales Objekt ist der Träger und kann einen oder mehrere **Records** enthalten (D4). Was ein Record
+  ist, erklärt die [records-Taxonomie](https://github.com/kogn-io/records).
 - Wandert ein Objekt im System in einen anderen Container, kann sich seine Kennung ändern; das Objekt
   bleibt dasselbe. Wiedererkennen lässt es sich an einer **stabilen Kennung** (`dobj:stableIdentifier`),
   sonst an einer **mitgeführten Kennung** (`dobj:carriedIdentifier`) samt weiteren Angaben. Beides sind
@@ -88,14 +90,15 @@ SELECT DISTINCT ?rule ?object ?property ?value WHERE {
 
 Eine Klasse kommt erst hinein, wenn ein Abnehmer sie braucht (D1). Noch offen und daher draußen:
 weitere Nachrichtenfelder, Versionen eines Objekts, die Übertragung zwischen Systemen und mit ihr der
-übergeordnete Container (D5), das Verhältnis zwischen digitalem Objekt und Record sowie ein Regelformat.
+übergeordnete Container (D5), eine Eigenschaft vom digitalen Objekt zu den Records, die es enthält, und eine vom
+herausgelösten Objekt zu seinem Original (D4) sowie ein Regelformat.
 
 Bewusst nicht hier:
 
-- **Absender:** eine Rolle am Beleg, die die records-Taxonomie führt (dort E40); bei einem
+- **Absender:** eine Rolle am Record, die die records-Taxonomie führt (dort E40); bei einem
   weitergeleiteten Anhang ist der Aussteller Absender, nicht der Weiterleitende.
 - **Bestände über mehrere Systeme:** Wer Objekte aus mehreren Systemen sammelt, ist selbst ein System (D3).
-- **Platzierungsregeln:** Wohin ein Beleg gehört, folgt aus seiner Klassifikation in records und aus
+- **Platzierungsregeln:** Wohin ein Record gehört, folgt aus seiner Klassifikation in records und aus
   Platzierungsregeln (`plcm:`), nicht aus dieser Ontologie (D5).
 
 ## Prüfen
