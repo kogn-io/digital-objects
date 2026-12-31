@@ -90,8 +90,8 @@ SELECT DISTINCT ?rule ?object ?property ?value WHERE {
 
 Eine Klasse kommt erst hinein, wenn ein Abnehmer sie braucht (D1). Noch offen und daher draußen:
 weitere Nachrichtenfelder, Versionen eines Objekts, die Übertragung zwischen Systemen und mit ihr der
-übergeordnete Container (D5), eine Eigenschaft vom digitalen Objekt zu den Records, die es enthält (D4), sowie
-ein Regelformat.
+übergeordnete Container (D5), eine Eigenschaft vom digitalen Objekt zu den Records, die es enthält, und eine vom
+herausgelösten Objekt zu seinem Original (D4) sowie ein Regelformat.
 
 Bewusst nicht hier:
 

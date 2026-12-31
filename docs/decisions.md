@@ -19,18 +19,21 @@ Wie die beiden zusammenhängen, regelt erst die Übertragung, die noch offen ist
 
 ## D4 Digitales Objekt ist nicht Record
 
-Ein digitales Objekt ist der Träger: das, was ein System einzeln ansprechen kann. Ein Record ist der Inhalt,
-den es trägt. Ein digitales Objekt kann einen oder mehrere Records enthalten: Eine Mail mit einem Newsletter
-ist ein digitales Objekt; der Newsletter kann ein Record sein und weitere Records enthalten. Was ein Record
-ist, erklärt die [records-Taxonomie](https://github.com/kogn-io/records) (`ont:Record`), nicht diese Ontologie.
+Ein digitales Objekt ist der Träger: das, was ein System einzeln ansprechen kann. Es kann einen oder
+mehrere Records enthalten: Eine Mail mit einem Newsletter ist ein digitales Objekt; der Newsletter kann ein
+Record sein und weitere Records enthalten. Was ein Record ist, erklärt die [records-Taxonomie](https://github.com/kogn-io/records) (`ont:Record`), nicht diese Ontologie.
 
 Wird ein einzelner Record herausgelöst, etwa eine Rechnung aus einem Sammel-Scan, entsteht ein weiteres
-digitales Objekt. Das Original bleibt ganz erhalten.
+digitales Objekt. Das Original bleibt ganz erhalten. Eine Eigenschaft, die beide verbindet, gibt es noch
+nicht (D1).
 
 Eine Eigenschaft, die ein digitales Objekt mit seinen Records verbindet, gibt es noch nicht; sie kommt erst,
 wenn ein Abnehmer sie braucht (D1). `dobj:hasPart` ist dafür nicht gedacht: Es beschreibt nur den Aufbau aus
 digitalen Objekten (Anhang einer Mail), weder enthaltene Records noch „Anlage zu“ im fachlichen Sinn. Das
 Alignment nennt `rico:Instantiation` nur als `rdfs:seeAlso`.
+
+Noch offen: `dobj:category` hängt am digitalen Objekt. Enthält es mehrere Records, ist nicht ablesbar, für
+welchen die Kategorie gilt.
 
 Geändert am 2026-12-31: Vorher setzte D4 den Record mit einem Nachweis gleich und nannte den Newsletter als
 Objekt, das nichts belegt. Das ist überholt, weil records die Beschreibung von `rico:Record` aus RiC-O 1.1

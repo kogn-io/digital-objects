@@ -33,8 +33,8 @@ dobj:alignment
 # --- Klassen ---
 dobj:DigitalObject  rdfs:subClassOf prov:Entity .
 # premis:Object ist enger gefasst: eine Einheit unter digitaler Langzeiterhaltung.
-# rico:Instantiation ist die Träger-Seite eines Records; ein digitales Objekt kann mehrere Records enthalten,
-# und ob es einen enthält, sagt diese Ontologie nicht (D4).
+# rico:Instantiation ist die Verkörperung eines Records; ein digitales Objekt muss keinen Record enthalten
+# und kann mehrere enthalten (D4).
 dobj:DigitalObject  rdfs:seeAlso premis:Object , rico:Instantiation .
 # Ein System macht Angaben über seine Objekte und ist damit Urheber der Quellmenge.
 dobj:System         rdfs:subClassOf prov:Agent .
