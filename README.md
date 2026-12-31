@@ -9,7 +9,9 @@ location, containment, statements about an object and their provenance, kept in 
 Labels and comments are bilingual; this README and the decision log are in German. Draft, IRIs unstable
 until 1.0.*
 
-**Basis-IRI:** `https://w3id.org/kognio/digital-objects/`, Präfix `dobj:` (Weiterleitung bei w3id folgt)
+**Basis-IRI:** `https://w3id.org/kognio/digital-objects/`, Präfix `dobj:`. Die Adresse führt im Browser zu
+diesem Repository, mit `Accept: text/turtle` zu `vocab/ontology.ttl`.
+
 **Turtle:** https://kogn-io.github.io/digital-objects/vocab/ontology.ttl,
 https://kogn-io.github.io/digital-objects/vocab/alignment.ttl
 
